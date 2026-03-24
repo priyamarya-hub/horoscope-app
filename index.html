@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hariti Public School Horoscope Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(-45deg,#1f4037,#99f2c8,#4e54c8,#8f94fb);
+background-size:400% 400%;
+animation:gradientBG 12s ease infinite;
+color:white;
+text-align:center;
+transition: background 0.5s, color 0.5s;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.school-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+.school-header img {
+  width: 65px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+.school-name {
+  font-size: 24px;
+  font-weight: 600;
+  color: gold;
+}
+
+h1{
+margin-top:10px;
+font-size:28px;
+}
+
+/* Form */
+.container{
+background:rgba(0,0,0,0.4);
+margin:20px auto;
+padding:20px;
+width:380px;
+border-radius:15px;
+}
+input,button{
+width:90%;
+padding:10px;
+margin:8px 0;
+border-radius:8px;
+border:none;
+font-size:16px;
+}
+button{
+background:linear-gradient(45deg,#ff512f,#dd2476);
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+button:disabled{
+opacity:0.6;
+cursor:not-allowed;
+}
+
+/* Spinner */
+.spinner{
+border:3px solid rgba(255,255,255,0.3);
+border-top:3px solid gold;
+border-radius:50%;
+width:18px;
+height:18px;
+animation:spin 1s linear infinite;
+display:inline-block;
+margin-right:8px;
+vertical-align:middle;
+}
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+/* Report */
+#report{
+margin-top:20px;
+padding:30px;
+background:rgba(255,255,255,0.15);
+border-radius:15px;
+display:none;
+max-width:600px;
+margin:auto;
+text-align:center;
+}
+
+/* Zodiac Gallery */
+.zodiac-gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(100px,1fr));
+gap:15px;
+padding:20px;
+max-width:900px;
+margin:auto;
+}
+.zodiac-card{
+background:rgba(255,255,255,0.15);
+border-radius:12px;
+padding:10px;
+transition:0.3s;
+cursor:pointer;
+}
+.zodiac-card:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px gold;
+}
+.zodiac-card img{
+width:70px;
+}
+
+/* Full Zodiac Section */
+#fullZodiacDetails h2{
+margin-bottom:15px;
+}
+
+/* Print */
+@media print{
+body{
+background:white !important;
+color:black !important;
+}
+.container,.zodiac-gallery,.school-header,h1{
+display:none !important;
+}
+#report{
+display:block !important;
+background:white;
+color:black;
+box-shadow:none;
+}
+}
+
+/* Night/Day Mode */
+body.lightMode{
+background:#f0f0f0;
+color:#111;
+}
+body.lightMode .card, body.lightMode #report{
+background:rgba(0,0,0,0.05);
+color:#111;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="school-header">
+  <img src="https://hariti.in/images/logo.png">
+  <div class="school-name">Hariti Public School</div>
+</div>
+
+<h1>🌟 Zodiac Horoscope World 🌟</h1>
+
+<!-- Zodiac Gallery -->
+<div class="zodiac-gallery">
+<div class="zodiac-card"><img src="https://cdn-icons-png.flaticon.com/512/616/616490.png"><div>Aries ♈</div></div>
+<div class="zodiac-card"><img src="https://cdn-icons-png.flaticon.com/512/616/616494.png"><div>Taurus ♉</div></div>
+<div class="zodiac-card"><img src="https://cdn-icons-png.flaticon.com/512/616/616497.png"><div>Gemini ♊</div></div>
+<div class="zodiac-card"><img src="https://cdn-icons-png.flaticon.com/512/616/616492.png"><div>Cancer ♋</div></div>
+<div class="zodiac-card"><img src="https://cdn-icons-png.flaticon.com/512/616/616495.png"><div>Leo ♌</div></div>
+<div class="zodiac-card"><img src="https://cdn-icons-png.flaticon.com/512/616/616496.png"><div>Virgo ♍</div></div>
+<div class="zodiac-card"><img src="https://cdn-icons-png.flaticon.com/512/616/616498.png"><div>Libra ♎</div></div>
+<div class="zodiac-card"><img src="https://cdn-icons-png.flaticon.com/512/616/616499.png"><div>Scorpio ♏</div></div>
+<div class="zodiac-card"><img src="https://cdn-icons-png.flaticon.com/512/616/616493.png"><div>Sagittarius ♐</div></div>
+<div class="zodiac-card"><img src="https://cdn-icons-png.flaticon.com/512/616/616491.png"><div>Capricorn ♑</div></div>
+<div class="zodiac-card"><img src="https://cdn-icons-png.flaticon.com/512/616/616500.png"><div>Aquarius ♒</div></div>
+<div class="zodiac-card"><img src="https://cdn-icons-png.flaticon.com/512/616/616489.png"><div>Pisces ♓</div></div>
+</div>
+
+<!-- Form -->
+<div class="container">
+<input type="text" id="name" placeholder="Enter Name">
+<input type="date" id="dob">
+<input type="time" id="birthtime">
+<input type="text" id="birthplace" placeholder="Enter Birth Place">
+<button id="generateBtn" onclick="generateReport()">
+<span id="btnSpinner" class="spinner" style="display:none;"></span>
+<span id="btnText">Generate Horoscope</span>
+</button>
+</div>
+
+<!-- Report -->
+<div id="report"></div>
+
+<!-- Full Zodiac Details Section -->
+<div id="fullZodiacDetails" style="max-width:900px;margin:20px auto;padding:20px;background:rgba(0,0,0,0.3);border-radius:15px;color:white;">
+  <h2>✨ Detailed Zodiac Information ✨</h2>
+</div>
+
+<script>
+// Zodiac Data
+const zodiacData = [
+  {sign:"Aries ♈", img:"https://cdn-icons-png.flaticon.com/512/616/616490.png", traits:"Courageous, determined, confident, enthusiastic, optimistic.", luckyNumbers:"1, 8, 17", luckyColor:"Red", prediction:"Today is a great day to start new projects and take bold steps."},
+  {sign:"Taurus ♉", img:"https://cdn-icons-png.flaticon.com/512/616/616494.png", traits:"Reliable, patient, practical, devoted, responsible.", luckyNumbers:"2, 6, 9", luckyColor:"Green", prediction:"Focus on stability and finances today. Patience will bring rewards."},
+  {sign:"Gemini ♊", img:"https://cdn-icons-png.flaticon.com/512/616/616497.png", traits:"Adaptable, outgoing, intelligent, witty, curious.", luckyNumbers:"3, 7, 12", luckyColor:"Yellow", prediction:"Communication is key today. Networking can open doors."},
+  {sign:"Cancer ♋", img:"https://cdn-icons-png.flaticon.com/512/616/616492.png", traits:"Tenacious, highly imaginative, loyal, emotional, sympathetic.", luckyNumbers:"2, 5, 8", luckyColor:"Silver", prediction:"Spend quality time with loved ones and trust your intuition."},
+  {sign:"Leo ♌", img:"https://cdn-icons-png.flaticon.com/512/616/616495.png", traits:"Creative, passionate, generous, warm-hearted, cheerful.", luckyNumbers:"1, 9, 11", luckyColor:"Gold", prediction:"Show your leadership skills today, others will notice your efforts."},
+  {sign:"Virgo ♍", img:"https://cdn-icons-png.flaticon.com/512/616/616496.png", traits:"Loyal, analytical, kind, hardworking, practical.", luckyNumbers:"5, 14, 23", luckyColor:"Blue", prediction:"Pay attention to details in work; small efforts bring big results."},
+  {sign:"Libra ♎", img:"https://cdn-icons-png.flaticon.com/512/616/616498.png", traits:"Cooperative, diplomatic, gracious, fair-minded, social.", luckyNumbers:"6, 15, 24", luckyColor:"Pink", prediction:"Balance is key today; avoid conflicts and focus on harmony."},
+  {sign:"Scorpio ♏", img:"https://cdn-icons-png.flaticon.com/512/616/616499.png", traits:"Resourceful, brave, passionate, stubborn, a true friend.", luckyNumbers:"8, 11, 18", luckyColor:"Black", prediction:"Your focus and determination will help you overcome challenges."},
+  {sign:"Sagittarius ♐", img:"https://cdn-icons-png.flaticon.com/512/616/616493.png", traits:"Generous, idealistic, great sense of humor, adventurous.", luckyNumbers:"3, 9, 12", luckyColor:"Purple", prediction:"Adventure and learning new things bring joy today."},
+  {sign:"Capricorn ♑", img:"https://cdn-icons-png.flaticon.com/512/616/616491.png", traits:"Responsible, disciplined, self-control, good managers.", luckyNumbers:"4, 8, 13", luckyColor:"Brown", prediction:"Focus on career goals and long-term plans; persistence pays off."},
+  {sign:"Aquarius ♒", img:"https://cdn-icons-png.flaticon.com/512/616/616500.png", traits:"Progressive, original, independent, humanitarian.", luckyNumbers:"4, 7, 11", luckyColor:"Turquoise", prediction:"Innovative ideas and helping others will make your day fruitful."},
+  {sign:"Pisces ♓", img:"https://cdn-icons-png.flaticon.com/512/616/616489.png", traits:"Compassionate, artistic, intuitive, gentle, wise.", luckyNumbers:"3, 9, 12", luckyColor:"Sea Green", prediction:"Trust your intuition and embrace creativity in your tasks."}
+];
+
+function generateReport(){
+  let name=document.getElementById("name").value;
+  let dob=document.getElementById("dob").value;
+  let time=document.getElementById("birthtime").value;
+  let place=document.getElementById("birthplace").value;
+  let btn=document.getElementById("generateBtn");
+
+  if(name==""||dob==""||time==""||place==""){
+    alert("Please fill all details");
+    return;
+  }
+
+  btn.disabled=true;
+  document.getElementById("btnSpinner").style.display="inline-block";
+  document.getElementById("btnText").innerText="Generating...";
+  document.getElementById("report").style.display="none";
+
+  setTimeout(function(){
+    generateFinalReport(name,dob,time,place);
+  },1500);
+}
+
+function generateFinalReport(name,dob,time,place){
+  let birthDate=new Date(dob);
+  let month=birthDate.getMonth()+1;
+  let day=birthDate.getDate();
+  let zodiacIndex=11;
+
+  if((month==3&&day>=21)||(month==4&&day<=19)) zodiacIndex=0;
+  else if((month==4&&day>=20)||(month==5&&day<=20)) zodiacIndex=1;
+  else if((month==5&&day>=21)||(month==6&&day<=20)) zodiacIndex=2;
+  else if((month==6&&day>=21)||(month==7&&day<=22)) zodiacIndex=3;
+  else if((month==7&&day>=23)||(month==8&&day<=22)) zodiacIndex=4;
+  else if((month==8&&day>=23)||(month==9&&day<=22)) zodiacIndex=5;
+  else if((month==9&&day>=23)||(month==10&&day<=22)) zodiacIndex=6;
+  else if((month==10&&day>=23)||(month==11&&day<=21)) zodiacIndex=7;
+  else if((month==11&&day>=22)||(month==12&&day<=21)) zodiacIndex=8;
+  else if((month==12&&day>=22)||(month==1&&day<=19)) zodiacIndex=9;
+  else if((month==1&&day>=20)||(month==2&&day<=18)) zodiacIndex=10;
+
+  const zodiac = zodiacData[zodiacIndex].sign;
+  const image = zodiacData[zodiacIndex].img;
+  const traits = zodiacData[zodiacIndex].traits;
+  const luckyNumbers = zodiacData[zodiacIndex].luckyNumbers;
+  const luckyColor = zodiacData[zodiacIndex].luckyColor;
+  const prediction = zodiacData[zodiacIndex].prediction;
+
+  let report=document.getElementById("report");
+  report.style.display="block";
+
+  report.innerHTML=
+  "<h3>🎓 Student Horoscope</h3>"+
+  "<p><b>Name:</b> "+name+"</p>"+
+  "<p><b>DOB:</b> "+dob+"</p>"+
+  "<p><b>Birth Time:</b> "+time+"</p>"+
+  "<p><b>Birth Place:</b> "+place+"</p>"+
+  "<img src='"+image+"' style='width:100px;margin:10px auto;display:block;'>"+
+  "<p><b>Zodiac Sign:</b> "+zodiac+"</p>"+
+  "<p><b>Personality Traits:</b> "+traits+"</p>"+
+  "<p><b>Lucky Numbers:</b> "+luckyNumbers+"</p>"+
+  "<p><b>Lucky Color:</b> "+luckyColor+"</p>"+
+  "<p><b>Today's Prediction:</b> "+prediction+"</p>";
+
+  document.getElementById("generateBtn").disabled=false;
+  document.getElementById("btnSpinner").style.display="none";
+  document.getElementById("btnText").innerText="Generate Horoscope";
+}
+
+// Generate full zodiac info
+const container = document.getElementById("fullZodiacDetails");
+zodiacData.forEach(z => {
+  const card = document.createElement("div");
+  card.style.background="rgba(255,255,255,0.1)";
+  card.style.padding="15px";
+  card.style.margin="10px 0";
+  card.style.borderRadius="12px";
+  card.innerHTML = `
+    <h3>${z.sign}</h3>
+    <p><b>Traits:</b> ${z.traits}</p>
+    <p><b>Lucky Numbers:</b> ${z.luckyNumbers}</p>
+    <p><b>Lucky Color:</b> ${z.luckyColor}</p>
+    <p><b>Today's Prediction:</b> ${z.prediction}</p>
+  `;
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>
